@@ -4,7 +4,7 @@ A **model-agnostic, zero-dependency Agent Skill & Plugin** for classifying, sort
 
 - **Zero ML stack:** No PyTorch, no ImageNet, no BioCLIP, no SpeciesNet, no MegaDetector, no GPU, no API keys.
 - **Pure Python 3.8+ standard library** helpers for leak-proof staging, EXIF timestamp parsing & metadata stripping, taxonomy normalization, camera-scoped bounded burst grouping, interactive human review (`review.html`), and blind evaluation.
-- **Proven at scale:** Blindly benchmarked across **11,419 real Sri Lankan camera-trap images** (full 1080p–6K frames) with **93.1% accuracy on `high`-confidence frames (89.9% of all photos)**, **99.0% empty (`Ghost`) recall**, and verified cross-agent on both **Antigravity (`agy` / Gemini Neon)** and **Codex CLI (`gpt-6.3-astra`)**.
+- **Proven at scale:** Blindly benchmarked across **11,419 real Sri Lankan camera-trap images** (full 1080p–6K frames) with **93.1% accuracy on `high`-confidence frames (89.9% of all photos)** and **99.0% empty (`Ghost`) recall**, plus a **142-image, 26-class paired cross-agent blind benchmark** on both **Antigravity (`agy` / Gemini Neon High)** and **OpenAI Codex CLI (`gpt-6.3-astra`)**.
 
 See [BENCHMARKS.md](./BENCHMARKS.md) for the full 11,419-image breakdown.
 

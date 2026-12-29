@@ -39,14 +39,23 @@ When Gemini Neon actually detected an animal on `BP10` (`predicted_label != Ghos
 
 ## 3. Cross-Agent & Open-Vocabulary Verification
 
-To verify the Skill works **without a species list** and **across different coding agents/models**:
+To verify the Skill works **without a species list** and **across different coding agents/models**, we ran:
+1. A 24-image blind open-vocabulary test (no species list at all, `Region: Sri Lanka`).
+2. A **142-image, 26-class paired blind benchmark** across all 4 major datasets (`BP5`, `GC8`, `BP10`, `dataset_combined`), freshly EXIF-stripped via `prepare.py --labeled`, comparing **OpenAI Codex CLI `0.180.0` (`gpt-6.3-astra`, `reasoning effort: none`)** directly against **Antigravity `agy` (Gemini Neon High)** on the exact same 142 images.
 
-| Test | Agent / Model | Mode | Images | Overall Acc | Wildlife-Only | `Ghost` P / R | `high`-Conf Acc |
-|---|---|---|---:|---:|---:|---:|---:|
-| Open-vocab multi-site blind test | Antigravity `agy` (Gemini Neon High) | **Open-vocab** (`Region: Sri Lanka`, **no species list**) | 24 (14 classes) | 70.8% (95.8% after 6 flagged `med`/`low` reviews) | 70.6% | 50.0% / 100.0% | **94.4%** (17/18) |
-| Cross-agent blind test | **OpenAI Codex CLI `0.180.0`** (`gpt-6.3-astra`) | `protocol.md` + `sri-lanka.md` (`--sandbox read-only`, EXIF-stripped) | 12 (11 classes) | **91.7%** (11/12)* | **100.0%** (8/8) | **100.0% / 100.0%** | **90.9%** (10/11) |
+| Test | Agent / Model | Mode | Images (Classes) | Strict Top-1 | Multi-Label Recall* | Wildlife-Only | `Ghost` P / R | `high`-Conf Acc (% imgs) | HITL Ceiling (`med`+`low` review) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Open-vocab blind test | Antigravity `agy` (Gemini Neon High) | **Open-vocab** (no species list) | 24 (14) | 70.8% | — | 70.6% | 50.0% / 100.0% | **94.4%** (75.0%) | **95.8%** |
+| **Paired 142-image blind test** | **OpenAI Codex CLI `0.180.0`** (`gpt-6.3-astra`) | `protocol.md` + `sri-lanka.md` (`--sandbox read-only`) | **142 (26)** | **78.2%** (111/142) | **82.4%** (117/142) | **77.7%** | 62.5% / **93.8%** | **89.6%** (47.2%) | **95.1%** |
+| **Paired 142-image blind test** | **Antigravity `agy`** (Gemini Neon High) | Same exact 142 images | **142 (26)** | **85.9%** (122/142) | — | **82.1%** | — | **91.9%** (86.6%) | **93.0%** |
 
-*\*The single mismatch on Codex CLI was a `Vehicle` folder frame showing a person walking alongside a vehicle, where Codex correctly followed `protocol.md`'s `Homo-sapiens > Vehicle` privacy precedence rule.*
+*\*Why Codex's multi-label recall is +4.2 pp higher than strict top-1:* On 5 of 6 `Vehicle` frames (people driving golf carts/riding mowers), Codex followed `protocol.md`'s `Homo-sapiens > Vehicle` privacy precedence and placed `Vehicle` in `secondary_labels`; on 2 of 4 `Rodentia` frames it output the more specific binomial `Rattus-rattus`. Counting those 7 protocol/granularity matches puts Codex at **83.1% (118/142)** — within 2.8 pp of Gemini Neon's **85.9%** despite running with `reasoning effort: none`.
+
+### Cross-Agent Highlights (142 Paired Images)
+- **Zero-friction portability:** All 9 Codex batches (142/142 images) passed `validate_batch.py` on attempt 1 in 6m27s with zero schema errors and zero modifications to the Skill.
+- **100% classes on Codex CLI:** `Viverricula-indica` (8/8), `Homo-sapiens` (8/8), `Hystrix-indica` (6/6), `Paradoxurus-hermaphroditus` (6/6), `Urva-fusca` (6/6), `Varanus-salvator` (4/4), `Varanus-bengalensis` (4/4), `Vanellus-indicus` (4/4), `Canis-familiaris` (4/4), `Egretta-garzetta` (2/2), `Anastomus-oscitans` (2/2), `Ardea-purpurea` (2/2).
+- **Calibration difference:** Gemini Neon High auto-sorted **86.6%** of frames at `high` confidence (**91.9%** acc, only 13.4% human review load); Codex (`gpt-6.3-astra`) was more conservative (**47.2%** `high` at **89.6%** acc, 52.8% review load, **95.1%** HITL ceiling).
+- **Cross-model agreement:** Both models agreed on **120/142 (84.5%)** images with **90.8%** strict accuracy when agreeing (oracle across both models: **87.3%**).
 
 ---
 
