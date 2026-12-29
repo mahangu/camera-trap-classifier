@@ -51,11 +51,16 @@ visible taxa in `secondary_labels` (never duplicate `predicted_label`, never
 include `Ghost` alongside another taxon):
 1. **Wild vertebrate** > **Domestic animal** (`Canis-familiaris`, `Felis-catus`)
    > **`Homo-sapiens`** > **`Vehicle`** > **`Ghost`**.
-2. **Human + Vehicle privacy rule:** Whenever a person is visible walking next
-   to, riding, or sitting in an open vehicle (bicycle, motorbike, golf cart,
-   mower), record `Homo-sapiens` (either as primary if no wildlife is present,
-   or in `secondary_labels` if `Vehicle` is dominant) so privacy-sensitive human
-   frames are always flagged (`has_human=True`).
+2. **Human + Vehicle privacy rule:**
+   - If the primary subject is a **motorized vehicle with a visible driver or
+     passenger** (car, tuk-tuk, motorbike, golf cart, riding mower, tractor),
+     set `predicted_label: "Vehicle"` and include `"Homo-sapiens"` in
+     `secondary_labels`. `finalize.py` automatically sets `has_human=True`
+     whenever `Homo-sapiens` appears in *either* column, keeping privacy
+     flagging 100% intact while preserving accurate `Vehicle` counts.
+   - If the primary subject is a **pedestrian** (e.g., walking past a parked
+     vehicle or pushing a hand cart), set `predicted_label: "Homo-sapiens"` and
+     include `"Vehicle"` in `secondary_labels` if a vehicle is also visible.
 3. **Two wild species:** Put the focal/foreground (or rarer) species in
    `predicted_label` and the other(s) in `secondary_labels`.
 4. Estimate `individual_count` (integer ≥ 1 when `visibility != "NO"`, `0` for

@@ -21,6 +21,14 @@ Or copy `skills/camera-trap-classifier/` into your workspace `.agents/skills/` o
 ### Claude Code / OpenAI Codex CLI / Open Agent Skills
 Clone or copy `skills/camera-trap-classifier/` into your agent's skills directory (e.g. `.agents/skills/camera-trap-classifier/` or `.claude/skills/camera-trap-classifier/`).
 
+For automated read-only batch execution via **OpenAI Codex CLI**, you can also invoke `codex exec` directly per batch after `prepare.py`:
+```bash
+codex exec --sandbox read-only --skip-git-repo-check --ephemeral \
+  --output-schema batch_schema.json \
+  -o run_dir/batches/batch_0001.json - < batch_0001_prompt.txt
+```
+*(Tip: Codex's default `reasoning effort: none` runs quickly and passed 9/9 batches on attempt 1; enabling medium/high reasoning effort helps on subtle nocturnal IR frames.)*
+
 ---
 
 ## How It Works
