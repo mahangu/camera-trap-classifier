@@ -1,0 +1,11 @@
+{
+  "name": "camera-trap-classifier",
+  "version": "1.0.0",
+  "description": "Model-agnostic, zero-dependency Agent Skill for classifying wildlife camera-trap photos with frontier VLMs, confidence routing, safe burst grouping, human review UI, and blind evaluation.",
+  "author": {
+    "name": "Mahangu Weerasinghe",
+    "url": "https://github.com/mahangu"
+  },
+  "repository": "https://github.com/mahangu/camera-trap-classifier",
+  "license": "MIT"
+}
